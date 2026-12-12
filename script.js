@@ -563,16 +563,16 @@ function addRules(config, newRules, groupName, position) {
     console.log(`添加了 ${processedRules.length} 条规则到[${groupName}]`);
 }
 
-// 去广告规则注入
+// 去广告规则注入 - anti-AD
 const injectAdsRule = (config) => {
   const adRuleProviders = {
-    "AWAvenue-Ads-Rule": {
+    "anti-AD": {
       type: "http",
       behavior: "domain",
-      format: "yaml",
-      url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml",
+      format: "mrs",
+      url: "https://anti-ad.net/mihomo.mrs",
       interval: 86400,
-      path: "./rule_providers/AWAvenue-Ads-Rule.yaml"
+      path: "./rule_providers/anti-AD.mrs"
     }
   };
 
@@ -581,7 +581,7 @@ const injectAdsRule = (config) => {
     ...adRuleProviders
   };
 
-  config.rules.unshift("RULE-SET,AWAvenue-Ads-Rule,REJECT");
+  config.rules.unshift("RULE-SET,anti-AD,REJECT");
   return config;
 };
 
